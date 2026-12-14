@@ -92,7 +92,7 @@ function sample(n){
  return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="700" height="525" viewBox="0 0 700 525"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="700" height="525" fill="url(#g)"/><circle cx="588" cy="83" r="60" fill="#fff" opacity=".18"/>${details}</svg>`);
 }
 const defaults=()=>({
- name:"Musterbetrieb", title:"Handwerk, das begeistert.", description:"Persönliche Beratung, saubere Umsetzung und echte Leidenschaft für gute Ergebnisse.", button:"Kontakt aufnehmen",
+ name:"Musterbetrieb", title:"Handwerk, das begeistert.", description:"Persönliche Beratung, saubere Umsetzung und echte Leidenschaft für gute Ergebnisse.", button:"Kontakt aufnehmen",contact:"info@musterbetrieb.de",
  color:"#385c4c", hero:sample(0),
  services:["Individuelle Beratung","Sorgfältige Umsetzung","Betreuung & Service"],
  gallery:[0,1,2,3].map((n)=>({src:sample(n),caption:["Werkstatt","Unsere Arbeit","Projektbeispiel","Detailaufnahme"][n]})),
@@ -114,7 +114,7 @@ function button(label,fn,disabled=false){
 }
 function preview(){
  text("view-name",model.name);text("view-name-foot",model.name);text("view-title",model.title);
- text("view-description",model.description);text("view-button",model.button);
+ text("view-description",model.description);text("view-button",model.button);text("view-contact",model.contact);
  model.services.forEach((value,i)=>text("view-service-"+i,value));
  byId("view-hero").src=model.hero;byId("sample-site").style.setProperty("--accent",model.color);
  const section=byId("view-video-section"),video=byId("view-video");
@@ -162,7 +162,7 @@ function setSection(key){
 }
 function reset(){
  urls.forEach(uri=>URL.revokeObjectURL(uri));urls.clear();model=defaults();galleryIndex=0;
- Object.entries({business:model.name,headline:model.title,description:model.description,calltoaction:model.button,contact:"info@musterbetrieb.de"}).forEach(([id,value])=>byId("edit-"+id).value=value);
+ Object.entries({business:model.name,headline:model.title,description:model.description,calltoaction:model.button,contact:model.contact}).forEach(([id,value])=>byId("edit-"+id).value=value);
  model.services.forEach((v,i)=>byId("service-"+i).value=v);
  byId("theme").value=model.color;byId("hero-edit-image").src=model.hero;
  const v=byId("video-edit");v.removeAttribute("src");v.load();v.hidden=true;byId("remove-video").hidden=true;
@@ -175,6 +175,7 @@ function init(){
  });
  model.services.forEach((_,i)=>byId("service-"+i).addEventListener("input",e=>{model.services[i]=e.target.value;preview()}));
  byId("theme").addEventListener("change",e=>{model.color=e.target.value;preview()});
+ byId("edit-contact").addEventListener("input",e=>{model.contact=e.target.value;preview()});
  all("[data-tab]").forEach(b=>b.addEventListener("click",()=>setSection(b.dataset.tab)));
  all("[data-screen]").forEach(b=>b.addEventListener("click",()=>{
   byId("preview-wrap").classList.toggle("phone",b.dataset.screen==="mobile");
