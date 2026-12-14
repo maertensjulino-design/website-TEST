@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CMS live testen · JULI CONSULTING</title>
+<meta name="description" content="Interaktive CMS-Funktionsdemo von JULI CONSULTING – unverbindlich, ohne Login und ohne Speicherung.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<style>
+:root{--ink:#293138;--line:#dce1e4}*{box-sizing:border-box}html,body{margin:0;background:#f0f2f3;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #53667c;outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#20272c;color:white;padding:13px 20px;font-weight:850;font-size:14px}.top .small{font-size:11px;font-weight:650;color:#d0d5d9}.top button{background:#fff;border:1px solid #d5dadf;border-radius:8px;color:#293138;padding:9px 13px;font-size:12px;font-weight:750}
+.shell{display:grid;grid-template-columns:145px minmax(310px,.84fr) minmax(370px,1.16fr);min-height:720px}
+nav{background:#f8f9fa;padding:14px 8px;border-right:1px solid var(--line)}nav strong{font-size:10px;color:#78838b;letter-spacing:.1em;display:block;margin:10px}nav button{width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:12px 10px;color:#46515a;font-size:12px;font-weight:750;margin:2px 0}nav button.selected,nav button:hover{background:#e5e9ec;color:#232c33}
+.edit{background:white;border-right:1px solid var(--line);min-width:0}.heading{border-bottom:1px solid var(--line);padding:17px;font-size:16px;font-weight:850}.fields{padding:18px;max-height:730px;overflow:auto}[data-page][hidden]{display:none!important}.field{margin-bottom:18px}.field label{display:block;font-weight:750;font-size:12px;margin:0 0 7px}.field input,.field textarea,.field select{width:100%;display:block;border:1px solid #cbd2d6;border-radius:8px;padding:11px;font-size:13px;color:#283138;background:#fff}.field textarea{min-height:104px;resize:vertical}.help{font-size:12px;line-height:1.55;color:#66737b}.image-card{background:#f6f7f8;border:1px solid #d4d9dd;border-radius:10px;padding:12px;margin:15px 0}.image-card h3{font-size:13px;margin:0 0 12px}.image-card img{width:100%;height:166px;display:block;object-fit:cover;border-radius:8px}.action{background:#282f35;border:1px solid #282f35;color:#fff;padding:11px 15px;border-radius:8px;font-size:12px;font-weight:850;margin:12px 0 0}.action:hover{background:#454e56}.action.secondary{background:#fff;color:#2e353c;border-color:#bbc4ca}.action.danger{color:#8e3939;border-color:#d6b7b7}
+.gallery-editor{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 15px;scrollbar-color:#aab4bc #e8ebee}.photo-editor{flex:0 0 195px;max-width:195px;border:1px solid #d0d7db;border-radius:10px;overflow:hidden;background:#fff}.photo-editor>img{width:100%;height:126px;display:block;object-fit:cover}.photo-control{padding:10px}.photo-control strong{font-size:12px}.photo-control input{width:100%;padding:8px;font-size:11px;border:1px solid #cbd1d7;border-radius:6px;margin:9px 0}.move{display:flex;gap:7px;margin-top:8px}.tiny{font-size:11px;padding:7px;background:white;border:1px solid #b5c0c7;border-radius:6px;flex:1;color:#293138}.tiny:disabled{opacity:.35}
+.preview{background:#e9edef;min-width:0}.preview-title{padding:14px 17px;border-bottom:1px solid #d2dadd;display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:13px;font-weight:800}.preview-title button{background:white;border:1px solid #cbd3d9;border-radius:6px;padding:7px 10px;font-size:11px;color:#2d363d}.preview-title button[aria-pressed=true]{background:#293138;color:white}
+.preview-wrap{padding:14px;display:flex;justify-content:center;overflow:auto}.preview-wrap.phone .sample{width:min(366px,100%)}.sample{--accent:#385c4c;background:#faf9f5;width:100%;min-height:610px;overflow:hidden;border:1px solid #d6dcde;border-radius:5px;box-shadow:0 8px 28px #0000000b}.site-head{display:flex;justify-content:space-between;gap:15px;align-items:center;background:white;padding:19px 6%;font-size:10px;color:#777}.site-head b{color:#343b39;font-size:17px}.hero{position:relative;min-height:292px;background:#364f45;color:white;display:flex;align-items:center}.hero img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;opacity:.68}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,23,18,.89),rgba(17,29,23,.4))}.hero-content{position:relative;z-index:1;padding:35px 7%;max-width:550px}.hero h1{font-size:clamp(23px,3vw,39px);line-height:1.1;margin:0 0 14px;letter-spacing:-.03em}.hero p{font-size:13px;line-height:1.7;color:#eaecea}.hero .cta{display:inline-block;background:var(--accent);padding:11px 16px;font-size:12px;font-weight:750;border-radius:5px}.site-section{padding:29px 6%}.site-section h2{font-size:21px;margin:0 0 16px;letter-spacing:-.025em}.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.service{border:1px solid #e0e2df;background:white;border-radius:7px;padding:12px 9px;min-height:80px}.service small{display:block;color:var(--accent);font-weight:850;margin-bottom:8px}.service b{font-size:12px;line-height:1.4;display:block}.gallery-title{display:flex;align-items:center;justify-content:space-between;gap:9px}.gallery-title button{background:white;border:1px solid #cbd1d5;border-radius:6px;padding:5px 9px;color:#293138}.gallery-title button:disabled{opacity:.3}.gallery-track{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}.gallery-track::-webkit-scrollbar{display:none}.view-photo{flex:0 0 46%;margin:0;min-width:150px;scroll-snap-align:start;background:white;border:1px solid #e3e3dd;border-radius:7px;overflow:hidden}.view-photo img{width:100%;height:105px;object-fit:cover;display:block}.view-photo figcaption{font-size:11px;color:#555f5d;padding:8px}
+.site-foot{background:#27302c;color:#f5f5f5;padding:20px 6%;font-size:12px}.view-video video{width:100%;max-width:100%;aspect-ratio:16/9;object-fit:contain;background:#151515}.notice{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#222a2e;color:#fff;padding:12px 17px;border-radius:8px;font-size:12px;z-index:20}
+@media(max-width:980px){.shell{grid-template-columns:115px minmax(280px,.88fr) minmax(330px,1.12fr)}}
+@media(max-width:810px){.shell{grid-template-columns:1fr}nav{display:flex;flex-wrap:wrap;gap:5px;border-right:0;border-bottom:1px solid var(--line);padding:10px}nav strong{display:none}nav button{width:auto;margin:0;padding:10px}.fields{max-height:none}.preview{min-height:650px}}
+@media(max-width:530px){.top{padding:10px}.shell{min-height:0}.fields{padding:13px}.services{grid-template-columns:1fr}.service{min-height:0}.hero{min-height:270px}.hero h1{font-size:27px}.preview-wrap{padding:8px}}
+</style></head>
+<body>
+<header class="top"><div>JULI CONSULTING <span class="small">/ CMS live ausprobieren</span></div>
+<div><span class="small">DEMO · ohne Anmeldung · keine Speicherung</span> <button id="reset" type="button">↺ Zurücksetzen</button></div></header>
+<div class="shell">
+<nav aria-label="CMS-Bereiche"><strong>INHALTE BEARBEITEN</strong>
+<button data-tab="home" class="selected" type="button">Startseite</button>
+<button data-tab="services" type="button">Leistungen</button>
+<button data-tab="gallery" type="button">Galerie</button>
+<button data-tab="videos" type="button">Videos</button>
+<button data-tab="contact" type="button">Kontakt</button>
+</nav>
+<section class="edit"><div class="heading" id="edit-title">Startseite bearbeiten</div><div class="fields">
+<div data-page="home">
+<div class="field"><label for="edit-business">Firmenname</label><input id="edit-business" value="Musterbetrieb" maxlength="70"></div>
+<div class="field"><label for="edit-headline">Große Überschrift</label><input id="edit-headline" value="Handwerk, das begeistert." maxlength="130"></div>
+<div class="field"><label for="edit-description">Einleitungstext</label><textarea id="edit-description" maxlength="750">Persönliche Beratung, saubere Umsetzung und echte Leidenschaft für gute Ergebnisse.</textarea></div>
+<div class="field"><label for="edit-calltoaction">Button-Text</label><input id="edit-calltoaction" value="Kontakt aufnehmen" maxlength="50"></div>
+<div class="image-card"><h3>Bild 1 · Hintergrundbild (Hero-Bereich)</h3><img id="hero-edit-image" alt="Muster-Hintergrundbild">
+<input type="file" id="hero-file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+<button class="action" id="change-hero" type="button">Bild ersetzen</button></div>
+<div class="field"><label for="theme">Akzentfarbe</label><select id="theme">
+<option value="#385c4c">Waldgrün</option><option value="#485567">Anthrazit</option><option value="#926348">Terrakotta</option></select></div>
+</div>
+<div data-page="services" hidden><p class="help">Ändere die Leistungen. Rechts siehst du die Anpassungen sofort.</p>
+<div class="field"><label for="service-0">Leistung 1</label><input id="service-0" value="Individuelle Beratung"></div>
+<div class="field"><label for="service-1">Leistung 2</label><input id="service-1" value="Sorgfältige Umsetzung"></div>
+<div class="field"><label for="service-2">Leistung 3</label><input id="service-2" value="Betreuung &amp; Service"></div></div>
+<div data-page="gallery" hidden><p class="help">Bilder hinzufügen, nach links und rechts verschieben, mit der Maus ziehen oder entfernen – die Galerie rechts ändert sich direkt.</p>
+<p class="help" id="photo-count">4 Bilder</p><div class="gallery-editor" id="gallery-editor"></div>
+<input type="file" id="gallery-files" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+<button class="action" id="add-photo" type="button">+ Fotos hinzufügen</button><p class="help">Die Bilder bleiben in deinem Browser. Demo-Limit: 20 Bilder.</p></div>
+<div data-page="videos" hidden><p class="help">MP4- oder WebM-Video auswählen – erscheint sofort in der Vorschau. Die Datei wird nicht hochgeladen (Demo-Limit 40 MB).</p>
+<video id="video-edit" controls playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;background:#222" hidden></video>
+<input type="file" id="video-file" accept="video/mp4,video/webm" hidden>
+<button class="action" id="choose-video" type="button">+ Video auswählen</button>
+<button class="action secondary danger" id="remove-video" type="button" hidden>Video entfernen</button></div>
+<div data-page="contact" hidden><div class="field"><label for="edit-contact">Kontakt-E-Mail</label>
+<input id="edit-contact" type="email" value="info@musterbetrieb.de" maxlength="90"></div><p class="help">Nur eine Musteradresse. Die Demo verschickt keine Nachrichten.</p></div>
+</div></section>
+<section class="preview"><div class="preview-title">Website-Vorschau
+<div><button data-screen="desktop" aria-pressed="true" type="button">Desktop</button> <button data-screen="mobile" aria-pressed="false" type="button">Mobil</button></div></div>
+<div class="preview-wrap" id="preview-wrap"><article class="sample" id="sample-site">
+<header class="site-head"><b id="view-name">Musterbetrieb</b><span>LEISTUNGEN · ÜBER UNS · KONTAKT</span></header>
+<section class="hero"><img id="view-hero" alt="Muster-Hintergrundbild"><div class="hero-content">
+<h1 id="view-title">Handwerk, das begeistert.</h1><p id="view-description"></p>
+<span class="cta" id="view-button">Kontakt aufnehmen</span></div></section>
+<section class="site-section"><h2>Unsere Leistungen</h2><div class="services">
+<div class="service"><small>01</small><b id="view-service-0"></b></div>
+<div class="service"><small>02</small><b id="view-service-1"></b></div>
+<div class="service"><small>03</small><b id="view-service-2"></b></div>
+</div></section>
+<section class="site-section"><div class="gallery-title"><h2>Einblicke in unsere Arbeit</h2>
+<div><button type="button" id="prev-photo" aria-label="Vorheriges Foto">‹</button> <span id="view-gallery-counter" style="font-size:11px">1 / 4</span> <button type="button" id="next-photo" aria-label="Nächstes Foto">›</button></div></div>
+<div class="gallery-track" id="view-gallery"></div></section>
+<section class="site-section view-video" id="view-video-section" hidden><h2>Video aus unserem Betrieb</h2><video controls id="view-video" playsinline preload="metadata"></video></section>
+<footer class="site-foot"><b id="view-name-foot">Musterbetrieb</b> · Beispielwebsite · Kontakt: <span id="view-contact">info@musterbetrieb.de</span></footer>
+</article></div></section></div>
+<div class="notice" id="demo-status" role="status" hidden></div>
+<script>(function publicCmsDemo(){
+"use strict";
+const byId=id=>document.getElementById(id);
+const all=s=>Array.from(document.querySelectorAll(s));
+const gradients=[["#bcbdb5","#e5ddd0"],["#8b9b93","#e0e5df"],["#bba58e","#e8e2d9"],["#89999e","#d6dcdf"]];
+function sample(n){
+ const [a,b]=gradients[n%gradients.length];
+ const details=[
+  '<rect x="85" y="185" width="510" height="245" fill="#6d756e"/><path d="M66 180L344 70L624 180Z" fill="#48564e"/><rect x="155" y="237" width="162" height="162" fill="#cfdbd6"/><rect x="360" y="237" width="162" height="162" fill="#bdcfc5"/>',
+  '<rect x="110" y="314" width="475" height="24" rx="8" fill="#6c655a"/><rect x="135" y="337" width="22" height="115" fill="#806b54"/><rect x="537" y="337" width="22" height="115" fill="#806b54"/><rect x="170" y="250" width="205" height="55" rx="9" fill="#b38e6c"/><circle cx="217" cy="304" r="13" fill="#595b56"/><path d="M434 208L527 180L544 205L449 251" fill="#697e74"/>',
+  '<rect x="98" y="112" width="505" height="330" rx="12" fill="#a2b3aa"/><path d="M98 211H603M98 326H603" stroke="#71877e" stroke-width="15"/><rect x="143" y="145" width="194" height="125" fill="#e1e9e3"/><rect x="365" y="145" width="194" height="125" fill="#d2e0d7"/>',
+  '<rect x="129" y="126" width="437" height="323" rx="8" fill="#c6b8a4"/><path d="M129 225H566M129 330H566" stroke="#998774" stroke-width="12"/><rect x="171" y="167" width="135" height="223" fill="#e6d9c8"/><rect x="337" y="167" width="180" height="223" fill="#d6c6b3"/><path d="M347 176L510 381M510 176L347 381" stroke="#9e8d79" stroke-width="8"/>'
+ ][n%4];
+ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="700" height="525" viewBox="0 0 700 525"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="700" height="525" fill="url(#g)"/><circle cx="588" cy="83" r="60" fill="#fff" opacity=".18"/>${details}</svg>`);
+}
+const defaults=()=>({
+ name:"Musterbetrieb", title:"Handwerk, das begeistert.", description:"Persönliche Beratung, saubere Umsetzung und echte Leidenschaft für gute Ergebnisse.", button:"Kontakt aufnehmen",
+ color:"#385c4c", hero:sample(0),
+ services:["Individuelle Beratung","Sorgfältige Umsetzung","Betreuung & Service"],
+ gallery:[0,1,2,3].map((n)=>({src:sample(n),caption:["Werkstatt","Unsere Arbeit","Projektbeispiel","Detailaufnahme"][n]})),
+ video:""
+});
+let model=defaults(), urls=new Set(),galleryIndex=0;
+function text(id,v){byId(id).textContent=v}
+function message(v){const el=byId("demo-status");el.hidden=false;el.textContent=v;clearTimeout(message.timeout);message.timeout=setTimeout(()=>el.hidden=true,3200)}
+function keepFile(file,allowed,max){
+ if(!file)return false;
+ if(!allowed.includes(file.type)){message("Bitte JPG, PNG, WebP bzw. MP4 oder WebM verwenden.");return false;}
+ if(file.size>max*1024*1024){message(`In der Demo maximal ${max} MB je Datei.`);return false}
+ return true;
+}
+function blob(file){const uri=URL.createObjectURL(file);urls.add(uri);return uri}
+function forget(uri){if(urls.has(uri)){URL.revokeObjectURL(uri);urls.delete(uri)}}
+function button(label,fn,disabled=false){
+ const el=document.createElement("button");el.type="button";el.textContent=label;el.className="tiny";el.disabled=disabled;el.addEventListener("click",fn);return el;
+}
+function preview(){
+ text("view-name",model.name);text("view-name-foot",model.name);text("view-title",model.title);
+ text("view-description",model.description);text("view-button",model.button);
+ model.services.forEach((value,i)=>text("view-service-"+i,value));
+ byId("view-hero").src=model.hero;byId("sample-site").style.setProperty("--accent",model.color);
+ const section=byId("view-video-section"),video=byId("view-video");
+ section.hidden=!model.video;
+ if(model.video){if(video.getAttribute("src")!==model.video)video.src=model.video;}
+ else {video.pause();video.removeAttribute("src");video.load()}
+}
+function move(from,to){
+ if(from<0||to<0||from>=model.gallery.length||to>=model.gallery.length||from===to)return;
+ const [row]=model.gallery.splice(from,1);model.gallery.splice(to,0,row);galleryIndex=to;galleries()
+}
+function galleries(){
+ const edit=byId("gallery-editor"),show=byId("view-gallery");edit.replaceChildren();show.replaceChildren();
+ model.gallery.forEach((photo,i)=>{
+  const card=document.createElement("div");card.className="photo-editor";card.draggable=true;
+  const image=document.createElement("img");image.src=photo.src;image.alt=photo.caption||"Galeriefoto";image.draggable=false;card.append(image);
+  const control=document.createElement("div");control.className="photo-control";
+  const title=document.createElement("strong");title.textContent=`Bild ${i+1} von ${model.gallery.length}`;control.append(title);
+  const row=document.createElement("div");row.className="move";
+  row.append(button("← Links",()=>move(i,i-1),i===0),button("Rechts →",()=>move(i,i+1),i===model.gallery.length-1));control.append(row);
+  const caption=document.createElement("input");caption.value=photo.caption;caption.placeholder="Bildbeschreibung";caption.setAttribute("aria-label",`Beschreibung für Bild ${i+1}`);
+  caption.addEventListener("input",()=>{photo.caption=caption.value;const fig=show.children[i]?.querySelector("figcaption");if(fig)fig.textContent=caption.value;});
+  control.append(caption);
+  control.append(button("Entfernen",()=>{
+    if(model.gallery.length===1){message("Mindestens ein Musterbild bleibt erhalten.");return}
+    forget(photo.src);model.gallery.splice(i,1);galleryIndex=Math.min(galleryIndex,model.gallery.length-1);galleries();
+  }));
+  card.append(control);
+  card.addEventListener("dragstart",e=>{e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",String(i))});
+  card.addEventListener("dragover",e=>e.preventDefault());
+  card.addEventListener("drop",e=>{e.preventDefault();move(Number(e.dataTransfer.getData("text/plain")),i)});
+  edit.append(card);
+  const fig=document.createElement("figure");fig.className="view-photo";const im=document.createElement("img");im.src=photo.src;im.alt=photo.caption||"Projektfoto";
+  const cap=document.createElement("figcaption");cap.textContent=photo.caption;fig.append(im,cap);show.append(fig);
+ });
+ text("photo-count",`${model.gallery.length} Bilder`);
+ galleryIndex=Math.min(galleryIndex,model.gallery.length-1);
+ text("view-gallery-counter",`${galleryIndex+1} / ${model.gallery.length}`);
+ byId("prev-photo").disabled=galleryIndex===0;byId("next-photo").disabled=galleryIndex===model.gallery.length-1;
+}
+function setSection(key){
+ all("[data-page]").forEach(b=>b.hidden=b.dataset.page!==key);
+ all("[data-tab]").forEach(b=>{b.classList.toggle("selected",b.dataset.tab===key);b.setAttribute("aria-selected",String(b.dataset.tab===key))});
+ text("edit-title",({home:"Startseite",services:"Leistungen",gallery:"Bildergalerie",videos:"Videos",contact:"Kontakt"})[key]+" bearbeiten");
+}
+function reset(){
+ urls.forEach(uri=>URL.revokeObjectURL(uri));urls.clear();model=defaults();galleryIndex=0;
+ Object.entries({business:model.name,headline:model.title,description:model.description,calltoaction:model.button,contact:"info@musterbetrieb.de"}).forEach(([id,value])=>byId("edit-"+id).value=value);
+ model.services.forEach((v,i)=>byId("service-"+i).value=v);
+ byId("theme").value=model.color;byId("hero-edit-image").src=model.hero;
+ const v=byId("video-edit");v.removeAttribute("src");v.load();v.hidden=true;byId("remove-video").hidden=true;
+ preview();galleries();setSection("home");message("Demo zurückgesetzt.")
+}
+function init(){
+ ["business","headline","description","calltoaction"].forEach((id)=>{
+  const key={business:"name",headline:"title",description:"description",calltoaction:"button"}[id];
+  byId("edit-"+id).addEventListener("input",e=>{model[key]=e.target.value;preview()})
+ });
+ model.services.forEach((_,i)=>byId("service-"+i).addEventListener("input",e=>{model.services[i]=e.target.value;preview()}));
+ byId("theme").addEventListener("change",e=>{model.color=e.target.value;preview()});
+ all("[data-tab]").forEach(b=>b.addEventListener("click",()=>setSection(b.dataset.tab)));
+ all("[data-screen]").forEach(b=>b.addEventListener("click",()=>{
+  byId("preview-wrap").classList.toggle("phone",b.dataset.screen==="mobile");
+  all("[data-screen]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+ }));
+ byId("change-hero").addEventListener("click",()=>byId("hero-file").click());
+ byId("hero-file").addEventListener("change",e=>{
+  const file=e.target.files?.[0];e.target.value="";
+  if(!keepFile(file,["image/jpeg","image/png","image/webp","image/gif"],7))return;
+  forget(model.hero);model.hero=blob(file);byId("hero-edit-image").src=model.hero;preview();message("Bild in der Vorschau geändert.")
+ });
+ byId("add-photo").addEventListener("click",()=>byId("gallery-files").click());
+ byId("gallery-files").addEventListener("change",e=>{
+  const files=Array.from(e.target.files||[]);e.target.value="";
+  if(model.gallery.length+files.length>20){message("Demo begrenzt auf 20 Bilder.");return}
+  files.filter(f=>keepFile(f,["image/jpeg","image/png","image/webp","image/gif"],7))
+    .forEach(f=>model.gallery.push({src:blob(f),caption:f.name.replace(/\.[^.]+$/,"")}));
+  galleries();message("Fotos in der Demo ergänzt.");
+ });
+ byId("prev-photo").addEventListener("click",()=>{galleryIndex=Math.max(0,galleryIndex-1);galleries();scrollGallery()});
+ byId("next-photo").addEventListener("click",()=>{galleryIndex=Math.min(model.gallery.length-1,galleryIndex+1);galleries();scrollGallery()});
+ byId("choose-video").addEventListener("click",()=>byId("video-file").click());
+ byId("video-file").addEventListener("change",e=>{
+  const f=e.target.files?.[0];e.target.value="";
+  if(!keepFile(f,["video/mp4","video/webm"],40))return;
+  forget(model.video);model.video=blob(f);byId("video-edit").src=model.video;byId("video-edit").hidden=false;
+  byId("remove-video").hidden=false;preview();message("Video in die Vorschau eingefügt.");
+ });
+ byId("remove-video").addEventListener("click",()=>{
+  forget(model.video);model.video="";const v=byId("video-edit");v.removeAttribute("src");v.load();v.hidden=true;
+  byId("remove-video").hidden=true;preview();
+ });
+ byId("reset").addEventListener("click",reset);
+ byId("hero-edit-image").src=model.hero;preview();galleries();setSection("home");
+ window.addEventListener("pagehide",()=>urls.forEach(uri=>URL.revokeObjectURL(uri)));
+}
+function scrollGallery(){
+ const items=byId("view-gallery").children;const item=items[galleryIndex];
+ if(item){const track=byId("view-gallery");track.scrollTo({left:item.offsetLeft-track.offsetLeft,behavior:"smooth"})}
+}
+init();
+})();</script></body></html>
